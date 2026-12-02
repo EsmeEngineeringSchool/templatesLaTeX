@@ -18,6 +18,7 @@ dans le fichier `.tex` :
 \grille{true}              % document grille réponse true or false
 \documentautorise{false}   % documents autorisés
 \moyencalcul{false}        % moyen de calcul autorisés
+\annexe{false}             % annexe : false, true (formulaire) ou texte libre
 \dispositions{false}       % dispositions en cas d'erreur rencontrée
 \corrige{false}            % produire le corrigé
 ```
@@ -32,8 +33,9 @@ dans le fichier `.tex` :
 8. `grille` : variable spécifiant si le document est un document réponse  
 9. `documentautorise` : Les documents sont-ils autorisés ?
 10. `moyendecalcul` : Les moyens de calcul sont-ils autorisés ?
-11. `dispositions` : Afficher une phrase concernant la rencontre d'une erreur d'énoncé
-12. `corrige` : Produire le document corrigé en utilisant les macros `\reponse{}`
+11. `annexe` : Signaler une annexe dans les consignes. `false` (défaut) : rien ; `true` : « Un formulaire est fourni en annexe, en dernière page du sujet. » ; tout autre texte est affiché tel quel, ex. `\annexe{Les tables de la loi normale sont fournies en annexe.}`
+12. `dispositions` : Afficher une phrase concernant la rencontre d'une erreur d'énoncé
+13. `corrige` : Produire le document corrigé en utilisant les macros `\reponse{}`
 
 Si `\corrige{true}` vous pouvez utiliser la commande `\grillereponse[10cm]{Le texte de la réponse}`
 qui insère une grille réponse de 10cm de hauteur et permet de définir le texte de la réponse.

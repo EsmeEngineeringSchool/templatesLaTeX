@@ -39,6 +39,7 @@
 \newcommand{\@esme}{false}
 \newcommand{\@documentautorise}{false}
 \newcommand{\@moyencalcul}{false}
+\newcommand{\@annexe}{false}
 \newcommand{\@dispositions}{true}
 \newcommand{\@qcm}{false}
 \newcommand{\@qcmgradescope}{false}
@@ -60,6 +61,7 @@
 \newcommand{\esme}[1]{\renewcommand{\@esme}{#1}\renewcommand{\@logo}{ESME_LOGO_SEUL_NOIR_2021}}
 \newcommand{\documentautorise}[1]{\renewcommand{\@documentautorise}{#1}}
 \newcommand{\moyencalcul}[1]{\renewcommand{\@moyencalcul}{#1}}
+\newcommand{\annexe}[1]{\renewcommand{\@annexe}{#1}}
 \newcommand{\dispositions}[1]{\renewcommand{\@dispositions}{#1}}
 \newcommand{\location}[1]{\renewcommand{\@location}{#1}}
 \newcommand{\luck}[1]{\renewcommand{\@luck}{#1}}
@@ -226,6 +228,26 @@
     \textbf{Means of calculation not authorized.}\\
 
     }%
+  \fi
+  % ---------------------------------------------------------------------
+  % annexe (formulaire, tables, document réponse...)
+  %   \annexe{false} : rien (défaut)
+  %   \annexe{true}  : phrase par défaut
+  %   \annexe{texte} : texte libre
+  % ---------------------------------------------------------------------
+  \ifx\@annexe\@false\else
+    \ifx\@annexe\@true
+      \iflanguage{francais}{%
+          \textbf{Un formulaire est fourni en annexe, en dernière page du sujet.}\\
+
+      }{%
+          \textbf{A formula sheet is provided in the appendix, on the last page.}\\
+
+      }%
+    \else
+      \textbf{\@annexe}\\
+
+    \fi
   \fi
   % ---------------------------------------------------------------------
   % dispositions à prendre en cas d'erreur 
