@@ -159,7 +159,7 @@
 
 \newcommand{\Apply@consignes}{%
   \begingroup
-  \long\def\@true{true}\long\def\@false{false}%
+  \long\def\@true{true}\long\def\@false{false}\long\def\@docmoodle{moodle}%
   \noindent\fbox{%
   \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
   % ---------------------------------------------------------------------
@@ -199,6 +199,18 @@
 
     }{%
         \textbf{Use of documents is not authorized.}\\
+
+    }%
+  \fi
+  % ---------------------------------------------------------------------
+  % seuls les documents partagés sur Moodle sont autorisés
+  % ---------------------------------------------------------------------
+  \ifx\@documentautorise\@docmoodle
+    \iflanguage{francais}{%
+        \textbf{Seuls les documents partagés sur Moodle sont autorisés.}\\
+
+    }{%
+        \textbf{Only the documents shared on Moodle are authorized.}\\
 
     }%
   \fi
