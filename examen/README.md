@@ -30,7 +30,7 @@ dans le fichier `.tex` :
 6. `dureeEval` : Nombre d'heures de l'évaluation (ex. 2)
 7. `esme` : Examen au logo de l'esme
 8. `grille` : variable spécifiant si le document est un document réponse  
-9. `documentautorise` : Les documents sont-ils autorisés ?
+9. `documentautorise` : Les documents sont-ils autorisés ? (`true`, `false`, ou `moodle` : seuls les documents partagés sur Moodle)
 10. `moyendecalcul` : Les moyens de calcul sont-ils autorisés ?
 11. `dispositions` : Afficher une phrase concernant la rencontre d'une erreur d'énoncé
 12. `corrige` : Produire le document corrigé en utilisant les macros `\reponse{}`
