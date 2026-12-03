@@ -4,6 +4,9 @@
 
 Placer `examen.sty` en local ou dans votre installation TEXMFHOME
 
+Les exemples de `exemples/` utilisent aussi les paquets `fig-planes`, `kinematik`, `mathfmv`, `rpcinematik` et `tikzfmv`.
+Ils ne sont plus copiés ici : ils sont maintenus dans [FilipeVasconcelos/texmf](https://github.com/FilipeVasconcelos/texmf) (`tex/latex/<paquet>/`).
+
 Pour chaque examen l'utilisateur doit configurer quelques variables 
 dans le fichier `.tex` :
 
