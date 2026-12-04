@@ -4,6 +4,9 @@
 
 Placer `examen.sty` en local ou dans votre installation TEXMFHOME
 
+Les exemples de `exemples/` utilisent aussi les paquets `fig-planes`, `kinematik`, `mathfmv`, `rpcinematik` et `tikzfmv`.
+Ils ne sont plus copiés ici : ils sont maintenus dans [FilipeVasconcelos/texmf](https://github.com/FilipeVasconcelos/texmf) (`tex/latex/<paquet>/`).
+
 Pour chaque examen l'utilisateur doit configurer quelques variables 
 dans le fichier `.tex` :
 
@@ -31,7 +34,7 @@ dans le fichier `.tex` :
 6. `dureeEval` : Nombre d'heures de l'évaluation (ex. 2)
 7. `esme` : Examen au logo de l'esme
 8. `grille` : variable spécifiant si le document est un document réponse  
-9. `documentautorise` : Les documents sont-ils autorisés ?
+9. `documentautorise` : Les documents sont-ils autorisés ? (`true`, `false`, ou `moodle` : seuls les documents partagés sur Moodle)
 10. `moyendecalcul` : Les moyens de calcul sont-ils autorisés ?
 11. `annexe` : Signaler une annexe dans les consignes. `false` (défaut) : rien ; `true` : « Un formulaire est fourni en annexe, en dernière page du sujet. » ; tout autre texte est affiché tel quel, ex. `\annexe{Les tables de la loi normale sont fournies en annexe.}`
 12. `dispositions` : Afficher une phrase concernant la rencontre d'une erreur d'énoncé

@@ -43,9 +43,10 @@
 \newcommand{\@dispositions}{true}
 \newcommand{\@qcm}{false}
 \newcommand{\@qcmgradescope}{false}
+\newcommand{\@moodle}{false}
 \newcommand{\@soin}{false}
 \newcommand{\@malus}{false}
-\newcommand{\@moodle}{false}
+\newcommand{\@moodledegrade}{false}
 \newcommand{\@luck}{true}
 \newcommand{\@none}{None}
 \newcommand{\@location}{Bordeaux-Lille-Lyon-Paris}
@@ -69,6 +70,7 @@
 \newcommand{\qcmgradescope}[1]{\renewcommand{\@qcmgradescope}{#1}}
 \newcommand{\malus}[1]{\renewcommand{\@malus}{#1}}
 \newcommand{\moodle}[1]{\renewcommand{\@moodle}{#1}}
+\newcommand{\moodledegrade}[1]{\renewcommand{\@moodledegrade}{#1}}
 \newcommand{\soin}[1]{\renewcommand{\@soin}{#1}}
 % edition corrige
 \newboolean{editioncorrige} 
@@ -159,7 +161,7 @@
 
 \newcommand{\Apply@consignes}{%
   \begingroup
-  \long\def\@true{true}\long\def\@false{false}%
+  \long\def\@true{true}\long\def\@false{false}\long\def\@docmoodle{moodle}%
   \noindent\fbox{%
   \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
   % ---------------------------------------------------------------------
@@ -199,6 +201,18 @@
 
     }{%
         \textbf{Use of documents is not authorized.}\\
+
+    }%
+  \fi
+  % ---------------------------------------------------------------------
+  % seuls les documents partagés sur Moodle sont autorisés
+  % ---------------------------------------------------------------------
+  \ifx\@documentautorise\@docmoodle
+    \iflanguage{francais}{%
+        \textbf{Seuls les documents partagés sur Moodle sont autorisés.}\\
+
+    }{%
+        \textbf{Only the documents shared on Moodle are authorized.}\\
 
     }%
   \fi
@@ -300,6 +314,19 @@
      }
   \fi
   % ---------------------------------------------------------------------
+  % Consigne MOODLE
+  % ---------------------------------------------------------------------
+  \ifx\@moodle\@true
+     \iflanguage{francais}{%
+        \textbf{Les réponses doivent être exclusivement saisies sur
+                Moodle. Aucun autre support de réponse ne sera pris
+                en compte.}\\
+     }{%
+        \textbf{Answers must be submitted exclusively on Moodle.
+                No other answer format or document will be accepted.}\\
+     }
+  \fi
+  % ---------------------------------------------------------------------
   % Consigne Soin 
   % ---------------------------------------------------------------------
   \ifx\@soin\@true
@@ -331,7 +358,7 @@
   % ---------------------------------------------------------------------
   % Consigne Version Moodle 
   % ---------------------------------------------------------------------
-  \ifx\@moodle\@true
+  \ifx\@moodledegrade\@true
      \iflanguage{francais}{%
          \textbf{Cet examen est la version papier d'une évaluation Coderunner initialement conçue pour Moodle. 
                  Si certains types de questions restent inchangées, les exercices de programmation 
@@ -399,7 +426,10 @@
   \def\AMC@loc@none{\fr{Aucune de ces r\'eponses n'est correcte.}%
                        {None of these answers is correct.}}%
 }
-\AtBeginDocument{\g@addto@macro\AMC@loc@FR{\examen@patchloc}}
+\AtBeginDocument{%
+  \@ifundefined{AMC@loc@FR}{}%
+    {\g@addto@macro\AMC@loc@FR{\examen@patchloc}}%
+}
 
 \newlength{\examen@boxwidth}
 \ifexamen@amc

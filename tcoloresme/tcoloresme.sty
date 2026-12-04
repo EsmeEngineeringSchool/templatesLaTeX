@@ -1,4 +1,4 @@
-% tcolorfmv package
+% tcoloresme package
 % 
 % (c) Filipe Vasconcelos
 %
@@ -7,11 +7,11 @@
 %% in directory macros/latex/base/lppl.txt.
 % 
 \NeedsTeXFormat{LaTeX2e}[1994/06/01]
-\ProvidesPackage{tcolorfmv}
-  [2019/10/21 v0.01 LaTeX package de macros tcolorbox variées]
+\ProvidesPackage{tcoloresme}
+  [2026/12/03 v0.02 LaTeX package de macros tcolorbox variées (anciennement tcolorfmv)]
 
 \RequirePackage{tcolorbox}
-\def\hi{Ce paquet regroupe des macros tcolorbox utiles pour fmv.}
+\def\hi{Ce paquet regroupe des macros tcolorbox utiles pour les documents ESME.}
 \let\myDate\date
 \tcbuselibrary{skins}
 \tcbuselibrary{breakable}
@@ -183,6 +183,7 @@
     #1
 }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Pour les td d'Unix
 % ==== Définition générique ==== ChatGPT 24/09/25
 \newcommand{\mynewminted}[3]{%
   \newminted[#1]{#2}{#3}%
@@ -228,7 +229,6 @@
   myminted/rconsole,
   #1
 }
-
 \endinput
 %%
-%% End of file `tcolorfmv.sty'.
+%% End of file `tcoloresme.sty'.
