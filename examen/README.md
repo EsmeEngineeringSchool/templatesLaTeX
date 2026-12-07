@@ -193,8 +193,16 @@ Le paquet définit aussi les noms courts `\fr`, `\name`, `\question`, `\exercice
 `\logo` et les compteurs `numexos`, `numques` : ne pas le charger en même temps que `td`.
 
 ### Exemples :
-   Plusieurs exemples sont présentés dans le repertoire `exemples` (sujet, sujet avec grille, sujet
-   bilingue et leurs corrigés).
+Plusieurs exemples sont présentés dans le repertoire `exemples`, chacun avec son PDF :
+
+| Fichier | Contenu |
+| --- | --- |
+| `exemple_sujet.tex`, `exemple_sujet_corrige.tex` | sujet simple et son corrigé |
+| `exemple_sujet_grille.tex`, `exemple_sujet_grille_corrige.tex` | sujet avec grilles réponse et son corrigé |
+| `exemple_sujet_deuxlangues.tex`, `exemple_sujet_deuxlangues_corrige.tex` | sujet bilingue avec `\fr{}{}` |
+| `exemple_sujet_grille_deuxlangues.tex`, `exemple_sujet_grille_deuxlangues_corrige.tex` | sujet bilingue avec grilles |
+| `exemple_sujet_consignes.tex` | toutes les consignes facultatives, `\location`, barème en tableau, `\question[<style>]`, `\ifeditioncorrige` |
+| `exemple_sujet_amc.tex` | QCM en mode `amc` avec `\EnteteExamen` et `\baremeEval` (demande `automultiplechoice`) |
 
 ### Astuces
 

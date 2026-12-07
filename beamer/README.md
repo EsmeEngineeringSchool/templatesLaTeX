@@ -92,6 +92,9 @@ compatibilité correspondant : il définit des versions neutres de `\sectionfram
 \usetheme{Madrid}
 ```
 
+L'exemple `esmeDL/esmeDL-compat-example.tex` (et son PDF) compile avec le thème Madrid une frame qui
+utilise les blocs ESME.
+
 `esmeDL-compat` couvre aussi `\lancerWooclap`, `blockWooclap`, `blockQues` et `blockRep` ; `esme-compat`
 ne les définit pas.
 

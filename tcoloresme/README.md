@@ -94,6 +94,15 @@ Pour un autre langage, `\mynewminted{<nom>}{<langage>}{<options minted>}` crée 
 \newtcblisting{pythonbox}[1][]{listing only, enhanced, breakable, myminted/rpython, #1}
 ```
 
+## Exemple
+
+`exemples/exemple_tcoloresme.tex` (et son PDF) montre toutes les boîtes, les listings et la création d'une
+boîte pour un autre langage :
+
+```bash
+cd exemples && pdflatex -shell-escape exemple_tcoloresme.tex
+```
+
 ## Dépendances
 
 `tcolorbox` avec les bibliothèques `skins`, `breakable`, `many`, `listings` et `minted` (qui chargent

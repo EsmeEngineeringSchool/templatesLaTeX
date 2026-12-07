@@ -20,6 +20,20 @@ des **étudiants** de l'ESME.
 | `esme`, `esmeDL` | `\usetheme{esmeDL}` | non | `aspectratio=169` ; page de titre et sommaire automatiques |
 | `compall` | script `bash` | utilisé par le script | `bash` ≥ 4 |
 
+## Exemples
+
+Chaque paquet a des exemples (`.tex` et leur PDF) dans son dossier ; les README les présentent.
+Le script `compile_exemples.sh` les compile tous et affiche `OK` ou `ÉCHEC` pour chacun :
+
+```bash
+./compile_exemples.sh          # tous les exemples
+./compile_exemples.sh examen/  # seulement ceux d'examen
+```
+
+Certains exemples utilisent des paquets de [FilipeVasconcelos/texmf](https://github.com/FilipeVasconcelos/texmf)
+(`fig-planes`, `kinematik`, `mathfmv`, `tikzfmv`, `schemabloc`, `automultiplechoice`) : ils doivent être
+installés eux aussi.
+
 ## Installation
 
 Deux possibilités :

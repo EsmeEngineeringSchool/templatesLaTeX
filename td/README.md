@@ -90,8 +90,8 @@ qui insère une grille réponse de 10cm de hauteur et permet de définir le text
 | énoncé | argument 4 (énoncé sans grille) | grille vide de hauteur `<h>` (défaut `1cm`), puis arguments 3 et 4 |
 | corrigé | la réponse | la réponse écrite dans la grille, puis argument 2 |
 
-> Les fichiers d'exemple de ce dossier utilisent encore l'ancien nom `\reponse`, qui n'existe plus
-> dans `td.sty` : remplacez-le par `\grillereponse` dans vos documents.
+`\grillereponse` remplace l'ancienne commande `\reponse`, qui n'existe plus : dans un ancien
+document, remplacez `\reponse` par `\grillereponse`.
 
 ### Document en français et en anglais.
 
@@ -121,7 +121,13 @@ pour la définition des variables précédentes ou les commandes `\exercice{}`, 
 
 Le dossier contient une fiche simple (`exemple_td.tex`), son corrigé (`exemple_corrige.tex`), une fiche
 avec grilles (`exemple_grille.tex`), son corrigé (`exemple_grille_corrige.tex`) et une fiche bilingue
-(`exemple_grille_deuxlangues.tex`), avec les PDF correspondants.
+(`exemple_grille_deuxlangues.tex`), avec les PDF correspondants. Les exemples `exemple_corrige` et
+`exemple_grille_corrige` utilisent le paquet `fig-planes` de
+[FilipeVasconcelos/texmf](https://github.com/FilipeVasconcelos/texmf).
+
+```bash
+pdflatex -shell-escape exemple_grille_corrige.tex
+```
 
 ### Aperçu
 

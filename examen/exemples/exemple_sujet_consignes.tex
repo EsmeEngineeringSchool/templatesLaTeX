@@ -1,0 +1,68 @@
+% Exemple : toutes les consignes facultatives d'examen.sty et le barème
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[francais]{babel}
+\usepackage[babel=true,kerning=true]{microtype}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[top=2cm,bottom=2.2cm,right=2.2cm,left=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{examen}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%Modifier les variables suivantes 
+\promo{Ingé1}                         % ex. IngéSUP, IngéSPE, Ingé1
+\module{Systèmes d'exploitation}      % ex. Systèmes Techniques, Mathématiques Fondamentales
+\annee{2025-2026}                     % ex. 2022-2023
+\epreuve{FinalExam}                   % ex. MidTerm, FinalExam, Rattrapage
+\titreEval{Processus et fichiers}     % facultatif
+\dureeEval{90 minutes}                % nombre d'heures (ex. 2) ou texte en minutes
+\esme{true}                           % ligne « ESME ... » sous le titre
+\location{Lille}                      % texte après « ESME » (défaut Bordeaux-Lille-Lyon-Paris)
+\grille{false}                        % édition avec grille réponse
+\corrige{false}                       % édition corrigée
+% consignes
+\documentautorise{moodle}             % true, false ou moodle
+\moyencalcul{false}                   % true ou false
+\annexe{Un extrait du manuel de \texttt{bash} est fourni en annexe.} % false, true ou texte libre
+\dispositions{true}                   % phrase sur les erreurs d'énoncé
+\qcm{true}                            % consigne pour les questions à choix multiples
+\malus{true}                          % malus de -1/3 par réponse fausse
+\soin{true}                           % rappel sur le soin de la copie
+\moodle{false}                        % réponses à saisir sur Moodle
+\qcmgradescope{false}                 % réponses sur le document réponse (Gradescope)
+\moodledegrade{false}                 % version papier d'une évaluation Coderunner
+\luck{true}                           % « Bon courage ! »
+% barème : texte libre ou tableau, vide par défaut
+\baremeEval{%
+  \begin{tabular}{|l|c|c|c|}
+    \hline
+    Exercice & 1 & 2 & Total \\ \hline
+    Points   & 8 & 12 & 20   \\ \hline
+  \end{tabular}%
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\pagestyle{esmestyle}
+\begin{document}
+\maketitle
+\thispagestyle{esmestyle}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\exercice{Processus}
+\question{Quelle commande affiche l'arborescence des processus ?}
+\begin{itemize}
+  \item[a)] \texttt{ps}
+  \item[b)] \texttt{pstree}
+  \item[c)] \texttt{top}
+\end{itemize}
+\grillereponse[2cm]{b) \texttt{pstree}}
+
+\question[\color{blue}]{Que renvoie \texttt{echo \$\$} ?}
+\grillereponse[2cm]{Le PID du shell courant.}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\exercice{Fichiers}[\large]
+\question{Donner la commande qui compte les lignes du fichier \texttt{notes.txt}.}
+\grillereponse[2cm]{\texttt{wc -l notes.txt}}
+\ifeditioncorrige
+  \textit{Barème : 2 points si l'option \texttt{-l} est présente.}
+\fi
+\end{document}

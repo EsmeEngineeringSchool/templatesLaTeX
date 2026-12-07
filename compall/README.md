@@ -80,9 +80,9 @@ done
 for grille in true false; do compall francais $grille true exemple.tex; done
 ```
 
-> `exemple.tex` utilise encore l'ancienne commande `\reponse`, ainsi que `pst-3dplot` (TeX Live) et les
-> paquets `schemabloc`, `kinematik`, `mathfmv` et `tikzfmv` de [FilipeVasconcelos/texmf](https://github.com/FilipeVasconcelos/texmf) ;
-> il ne compile plus tel quel avec la version actuelle d'`examen` (remplacer `\reponse` par `\grillereponse`).
+`exemple.tex` utilise aussi `pst-3dplot` (TeX Live) et les paquets `schemabloc`, `kinematik`, `mathfmv`
+et `tikzfmv` de [FilipeVasconcelos/texmf](https://github.com/FilipeVasconcelos/texmf). Les cinq PDF
+`exemple_*.pdf` de ce dossier ont été produits par les commandes ci-dessus.
 
 ## Variante `compall_lang` (sans grille)
 
