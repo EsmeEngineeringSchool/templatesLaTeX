@@ -30,3 +30,8 @@ makefile
 
 genapercu
 pdf2png
+
+#minted
+_minted*/
+*.listing
+*.amc

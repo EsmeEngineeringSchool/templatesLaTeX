@@ -1,0 +1,133 @@
+% Exemple du paquet tcoloresme
+% Compilation : pdflatex -shell-escape exemple_tcoloresme.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[francais]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[top=2cm,bottom=2.2cm,right=2.2cm,left=2.2cm]{geometry}
+\usepackage{amsmath}
+% couleurs nécessaires à tips (Melon) et principe (Black)
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tcoloresme}
+% couleurs nécessaires à bbox, ttheorem (col1) et rrappel (col2) ;
+% inutile si le paquet tikzfmv est chargé
+\colorlet{col1}{NavyBlue}
+\colorlet{col2}{BrickRed}
+% listing pour un autre langage
+\mynewminted{rpython}{python}{tabsize=4}
+\newtcblisting{pythonbox}[1][]{%
+  listing only, enhanced, breakable, sharpish corners,
+  colback=white, colframe=black!75, myminted/rpython, #1}
+
+\setlength{\parindent}{0pt}
+\begin{document}
+\section*{Paquet \texttt{tcoloresme} : boîtes disponibles}
+
+\subsection*{Boîtes avec titre}
+
+\begin{tips}{\texttt{tips} : Astuce}
+  Utilisez la touche \texttt{Tab} pour compléter les noms de fichiers.
+\end{tips}
+
+\begin{criteria}{\texttt{criteria} : Critères d'évaluation}
+  Le script doit fonctionner sans argument et afficher son aide avec \texttt{-h}.
+\end{criteria}
+
+\begin{btheorem}{\texttt{btheorem} : Théorème de Pythagore}
+  Dans un triangle rectangle, $a^2+b^2=c^2$.
+\end{btheorem}
+
+\begin{bdefinition}{\texttt{bdefinition} : Définition}
+  Un processus est un programme en cours d'exécution.
+\end{bdefinition}
+
+\begin{principe}{\texttt{principe} : Principe fondamental de la dynamique}
+  $\sum \vec{F} = m\,\vec{a}$
+\end{principe}
+
+\begin{ttheorem}{\texttt{ttheorem} : Théorème (couleur \texttt{col1})}
+  Toute suite croissante et majorée converge.
+\end{ttheorem}
+
+\begin{rrappel}{\texttt{rrappel} : Rappel (couleur \texttt{col2})}
+  $\cos^2\theta + \sin^2\theta = 1$
+\end{rrappel}
+
+\begin{codebash}{\texttt{codebash} : Commande}
+  \texttt{ls -l /home}
+\end{codebash}
+
+\subsection*{Boîtes sans titre}
+
+\begin{code}
+  \texttt{code} : fond bleu clair, pour du code saisi à la main.
+\end{code}
+
+\begin{codebashverbatim}
+  \texttt{codebashverbatim} : même aspect que \texttt{code}.
+\end{codebashverbatim}
+
+\begin{doc}
+  \texttt{doc} : fond rouge clair, pour un extrait de documentation.
+\end{doc}
+
+\begin{resultatbashverbatim}
+  \texttt{resultatbashverbatim} : même aspect que \texttt{doc}.
+\end{resultatbashverbatim}
+
+\begin{resultatbash}
+  \texttt{resultatbash} : résultat d'une commande, 90\,\% de la largeur.
+\end{resultatbash}
+
+\begin{bequation}
+  \texttt{bequation} : \quad $E = m c^2$
+\end{bequation}
+
+\begin{bequationm}
+  \texttt{bequationm}
+  \tcblower
+  partie basse en \texttt{\textbackslash small}
+\end{bequationm}
+
+\begin{bbox}
+  \texttt{bbox} : cadre de couleur \texttt{col1}.
+\end{bbox}
+
+\begin{code}[fmvstyle]
+  \texttt{code} avec le style \texttt{fmvstyle}.
+\end{code}
+
+\begin{code}[colback=green!8]
+  Options \texttt{tcolorbox} en argument optionnel : \verb|\begin{code}[colback=green!8]|
+\end{code}
+
+\subsection*{Listings \texttt{minted}}
+
+\texttt{bashbox} :
+\begin{bashbox}
+for f in *.txt; do
+    wc -l "$f"
+done
+\end{bashbox}
+
+\texttt{consolebox} avec une taille de police réglée :
+\begin{consolebox}[console fontsize=\footnotesize]
+$ ls -l
+total 0
+-rw-r--r-- 1 esme esme 0 déc.  7 10:00 notes.txt
+\end{consolebox}
+
+\texttt{rconsole} (sans boîte) :
+\begin{rconsole}
+$ pwd
+/home/esme
+\end{rconsole}
+
+Boîte créée avec \verb|\mynewminted{rpython}{python}{tabsize=4}| :
+\begin{pythonbox}
+def carre(x):
+    return x * x
+\end{pythonbox}
+
+\end{document}

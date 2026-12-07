@@ -1,0 +1,57 @@
+% Exemple : sujet QCM corrigé par auto-multiple-choice (option amc d'examen.sty)
+% automultiplechoice doit être chargé AVANT examen.
+\documentclass[11pt,a4paper]{article}
+\usepackage[francais]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[top=2cm,bottom=2.2cm,right=2.2cm,left=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage[box,completemulti,lang=FR]{automultiplechoice}
+\usepackage[amc]{examen}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%Modifier les variables suivantes 
+\promo{IngéSUP}
+\module{Python}
+\annee{2025-2026}
+\epreuve{QCM}
+\titreEval{Listes et dictionnaires}
+\dureeEval{30 minutes}
+\esme{true}
+\documentautorise{false}
+\moyencalcul{false}
+\dispositions{false}
+\qcm{true}                            % consigne « cochez ou noircissez » en mode amc
+\malus{true}
+% en mode amc, \bareme reste la commande de notation d'AMC : utiliser \baremeEval
+\baremeEval{Chaque question vaut 1 point ; une réponse fausse retire $\frac{1}{3}$ de point.}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\element{python}{
+\begin{question}{len}
+  \bareme{b=1,m=-1/3}
+  Que vaut \texttt{len([1, 2, 3])} ?
+  \begin{reponses}
+    \bonne{3}
+    \mauvaise{2}
+    \mauvaise{4}
+  \end{reponses}
+\end{question}
+}
+\element{python}{
+\begin{questionmult}{dict}
+  \bareme{b=1,m=-1/3}
+  Quelles expressions créent un dictionnaire vide ?
+  \begin{reponses}
+    \bonne{\texttt{\{\}}}
+    \bonne{\texttt{dict()}}
+    \mauvaise{\texttt{[]}}
+  \end{reponses}
+\end{questionmult}
+}
+\onecopy{1}{%
+  \EnteteExamen
+  \vspace{1em}
+  \restituegroupe{python}
+}
+\end{document}
