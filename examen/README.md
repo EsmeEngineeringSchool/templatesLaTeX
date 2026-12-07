@@ -22,6 +22,7 @@ dans le fichier `.tex` :
 \documentautorise{false}   % documents autorisés
 \moyencalcul{false}        % moyen de calcul autorisés
 \annexe{false}             % annexe : false, true (formulaire) ou texte libre
+%\baremeEval{...}          % barème affiché avant les consignes (vide par défaut)
 \dispositions{false}       % dispositions en cas d'erreur rencontrée
 \corrige{false}            % produire le corrigé
 ```
@@ -37,8 +38,9 @@ dans le fichier `.tex` :
 9. `documentautorise` : Les documents sont-ils autorisés ? (`true`, `false`, ou `moodle` : seuls les documents partagés sur Moodle)
 10. `moyendecalcul` : Les moyens de calcul sont-ils autorisés ?
 11. `annexe` : Signaler une annexe dans les consignes. `false` (défaut) : rien ; `true` : « Un formulaire est fourni en annexe, en dernière page du sujet. » ; tout autre texte est affiché tel quel, ex. `\annexe{Les tables de la loi normale sont fournies en annexe.}`
-12. `dispositions` : Afficher une phrase concernant la rencontre d'une erreur d'énoncé
-13. `corrige` : Produire le document corrigé en utilisant les macros `\reponse{}`
+12. `baremeEval` : Barème (texte libre, phrases ou tableau) affiché centré entre le titre et l'encadré des consignes. Vide par défaut : rien n'est affiché, les anciens sujets ne changent pas. En mode classique, `\bareme{...}` en est un alias s'il n'est pas déjà défini ; en mode `amc`, utilisez `\baremeEval`, car `\bareme` reste la commande de notation d'AMC (`\scoring`).
+13. `dispositions` : Afficher une phrase concernant la rencontre d'une erreur d'énoncé
+14. `corrige` : Produire le document corrigé en utilisant les macros `\reponse{}`
 
 Si `\corrige{true}` vous pouvez utiliser la commande `\grillereponse[10cm]{Le texte de la réponse}`
 qui insère une grille réponse de 10cm de hauteur et permet de définir le texte de la réponse.
