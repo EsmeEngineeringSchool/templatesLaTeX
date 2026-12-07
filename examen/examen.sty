@@ -48,6 +48,7 @@
 \newcommand{\@malus}{false}
 \newcommand{\@moodledegrade}{false}
 \newcommand{\@luck}{true}
+\newcommand{\@bareme}{None}
 \newcommand{\@none}{None}
 \newcommand{\@location}{Bordeaux-Lille-Lyon-Paris}
 \newcommand{\@vide}{}
@@ -71,6 +72,9 @@
 \newcommand{\malus}[1]{\renewcommand{\@malus}{#1}}
 \newcommand{\moodle}[1]{\renewcommand{\@moodle}{#1}}
 \newcommand{\moodledegrade}[1]{\renewcommand{\@moodledegrade}{#1}}
+% \bareme{...} : texte libre (tableau, phrases) affiché en première page,
+% entre le titre et l'encadré des consignes. Absent par défaut.
+\newcommand{\bareme}[1]{\renewcommand{\@bareme}{#1}}
 \newcommand{\soin}[1]{\renewcommand{\@soin}{#1}}
 % edition corrige
 \newboolean{editioncorrige} 
@@ -388,6 +392,18 @@
   }%
 \endgroup
 }
+% Barème (option \bareme) : centré, avant les consignes
+\newcommand{\Apply@bareme}{%
+  \ifx\@bareme\@none\else
+    \begingroup
+    \noindent\begin{minipage}{\linewidth}
+      \centering
+      \@bareme
+    \end{minipage}\par
+    \vskip 1.5em
+    \endgroup
+  \fi
+}
 %Page title
 \newcommand\logoIMG{%
     \begin{figure}[!h]
@@ -458,6 +474,7 @@
         \dotfill\\[0.5cm]
       \end{minipage}%
     }}\par\medskip
+    \Apply@bareme
     \noindent
     \Apply@consignes
     \endgroup}
@@ -536,6 +553,7 @@
     \fi
   \fi
   \ifnoteditioncorrige
+      \Apply@bareme
       \Apply@consignes
   \fi  
   \thispagestyle{empty}
