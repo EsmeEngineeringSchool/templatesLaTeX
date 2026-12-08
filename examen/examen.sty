@@ -22,25 +22,15 @@
 \usetikzlibrary{matrix}
 \usetikzlibrary{fill.image}
 \usetikzlibrary{intersections}
-\RequirePackage{xargs}
-\RequirePackage{xspace}
 \RequirePackage{xstring}
-\RequirePackage{ifthen}
-
-\@ifpackageloaded{babel}{}{%
-  \PackageWarningNoLine{examen}{babel n'est pas chargé avant examen :\MessageBreak
-    les consignes et libellés seront en anglais.\MessageBreak
-    Chargez babel avant examen}}
-\newcommand{\fr}[2]{\iflanguage{francais}{#1}{#2}}
+% noyau commun avec td : \fr, \promo, \module, \logo, \esme, \location,
+% \corrige, \grille, compteurs, \question, grille réponse
+\RequirePackage{esme-base}
 %commandes internes au paquet examen.sty
-\newcommand{\@promo}{None}     %ex. IngéSUP, IngéSPE, Ingé1
-\newcommand{\@module}{None}    %ex. Systèmes Techniques, Mathématiques Fondamentales
 \newcommand{\@annee}{None}     %ex. 2022-2023
 \newcommand{\@epreuve}{None}   %ex. MidTerm, FinalExam, Rattrapage
 \newcommand{\@titreEval}{None} %ex. Dynamique et Déformation
 \newcommand{\@dureeEval}{None}
-\newcommand{\@logo}{None}
-\newcommand{\@esme}{false}
 \newcommand{\@documentautorise}{false}
 \newcommand{\@moyencalcul}{false}
 \newcommand{\@annexe}{false}
@@ -54,23 +44,15 @@
 \newcommand{\@moodledegrade}{false}
 \newcommand{\@luck}{true}
 \newcommand{\@bareme}{}      % vide par défaut : rien n'est affiché
-\newcommand{\@none}{None}
-\newcommand{\@location}{Bordeaux-Lille-Lyon-Paris}
-\newcommand{\@vide}{}
 %main def
-\newcommand{\promo}[1]{\renewcommand{\@promo}{#1}}
-\newcommand{\module}[1]{\renewcommand{\@module}{#1}}
 \newcommand{\annee}[1]{\renewcommand{\@annee}{#1}}
 \newcommand{\epreuve}[1]{\renewcommand{\@epreuve}{#1}}
 \newcommand{\titreEval}[1]{\renewcommand{\@titreEval}{#1}\ifx\@titreEval\@vide\renewcommand{\@titreEval}{None}\fi}
 \newcommand{\dureeEval}[1]{\renewcommand{\@dureeEval}{#1}}
-\newcommand{\logo}[1]{\renewcommand{\@logo}{#1}}
-\newcommand{\esme}[1]{\renewcommand{\@esme}{#1}\renewcommand{\@logo}{ESME_LOGO_SEUL_NOIR_2021}}
 \newcommand{\documentautorise}[1]{\renewcommand{\@documentautorise}{#1}}
 \newcommand{\moyencalcul}[1]{\renewcommand{\@moyencalcul}{#1}}
 \newcommand{\annexe}[1]{\renewcommand{\@annexe}{#1}}
 \newcommand{\dispositions}[1]{\renewcommand{\@dispositions}{#1}}
-\newcommand{\location}[1]{\renewcommand{\@location}{#1}}
 \newcommand{\luck}[1]{\renewcommand{\@luck}{#1}}
 \newcommand{\qcm}[1]{\renewcommand{\@qcm}{#1}}
 \newcommand{\qcmgradescope}[1]{\renewcommand{\@qcmgradescope}{#1}}
@@ -90,32 +72,9 @@
 \newcommand{\soin}[1]{\renewcommand{\@soin}{#1}}
 % \pageblanche{false} : pas de page blanche après la page de titre
 \newcommand{\pageblanche}[1]{\renewcommand{\@pageblanche}{#1}}
-% edition corrige
-\newboolean{editioncorrige} 
-\setboolean{editioncorrige}{false}
-\newif\ifnoteditioncorrige
-\noteditioncorrigetrue
-\newcommand{\corrige}[1]{
-    \setboolean{editioncorrige}{#1}
-    \ifeditioncorrige
-        \noteditioncorrigefalse
-    \else
-        \noteditioncorrigetrue
-    \fi
-} 
-\newboolean{langfrancais}   
-\setboolean{langfrancais}{\fr{true}{false}}
-\newboolean{langenglish}  
-\setboolean{langenglish}{\fr{false}{true}}
-
-% ifeditiongrillereponse
-\newboolean{editiongrillereponse}
-\newcommand{\grille}[1]{\setboolean{editiongrillereponse}{#1}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Grille réponse + corrige
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\newlength\sizegrid
-\newlength\halfgrid
 \newcommandx{\grillereponse}[5][1=1cm,2=,3=,4=]
 {%
 \def\answer{#5}
@@ -134,12 +93,7 @@
         % si on utilise une grille, on écrit la réponse sur la grille
         \ifeditiongrillereponse
             \ifdim\sizegrid>0pt 
-                \begin{tikzpicture}
-                    \draw[ultra thick,inner sep=0] (0,0) rectangle (\linewidth,\sizegrid);
-                    \draw[gray!40] (0,0) grid[step=0.5cm] (\linewidth,\sizegrid);
-                    %\node[align=center,text width=\linewidth] at (0.5\linewidth,\halfgrid) {\answer};
-                    \node[text width=0.9\linewidth] at (0.5\linewidth,\halfgrid) {\answer};
-                \end{tikzpicture}
+                \esmebase@grille{\node[text width=0.9\linewidth] at (0.5\linewidth,\halfgrid) {\answer};}
             \else
                 \answer 
             \fi
@@ -153,10 +107,7 @@
        % on trace la grille réponse
         \ifeditiongrillereponse
             \ifdim\sizegrid>0pt
-                \begin{tikzpicture}
-                    \draw[ultra thick,inner sep=0] (0,0) rectangle (\linewidth,\sizegrid);
-                    \draw[gray!40] (0,0) grid[step=0.5cm](\linewidth,\sizegrid);
-                \end{tikzpicture}
+                \esmebase@grille{}
             \fi
             \enoncegrille
         \else
@@ -395,12 +346,6 @@
     \endgroup
   \fi\fi
 }
-%Page title
-\newcommand\logoIMG{%
-    \begin{center}
-        \includegraphics[width=0.25\textwidth]{\@logo}
-    \end{center}
-}%
 %Définitions des exercices et de la durée en fonction de la langue 
 \iflanguage{francais}{%
     \newcommand\name{Prénom et Nom :}
@@ -470,18 +415,8 @@
     \endgroup}
 \else
 %-------------------- mode classique --------------------
-%Exercices/Questions 
-\newcounter{numexos}
-\newcounter{numques}
-\setcounter{numques}{0}
-\newcommandx{\question}[2][1=]{%
-\addtocounter{numques}{1}
-\ifeditioncorrige
-\hfill\break\noindent{\normalfont#1\bfseries Q\thenumques.\xspace~#2\\[0.5ex]}
-\else
-\hfill\break\noindent{\normalfont#1\bfseries Q\thenumques.\xspace\normalfont\normalcolor~#2\\[0.5ex]}
-\fi
-}%
+%Exercices/Questions
+\esmebase@questions[\space]
 
 \newcommandx{\exercice}[2][2=\Large]{%
     \setcounter{numques}{0}
@@ -493,7 +428,6 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\long\def\@true{true}\long\def\@false{false}%
 \def\@maketitle{%
   \newpage
   \pagestyle{esmestyle}

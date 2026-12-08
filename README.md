@@ -6,6 +6,7 @@ des **étudiants** de l'ESME.
 * [beamer](beamer/README.md) : thèmes `beamer` de l'ESME pour la composition de diapositives.
 * [examen](examen/README.md) : template  `LaTeX` pour la composition d'examen.
 * [td](td/README.md) : template `LaTeX` pour la production de fiches de Travaux dirigés TD.
+* [commun](commun/README.md) : noyau `esme-base` partagé par `td` et `examen` (pas à charger directement).
 * [tcoloresme](tcoloresme/README.md) : paquet `LaTeX` de macros tcolorbox spécifiques (anciennement `tcolorfmv`).
 
 * [compall](compall/README.md) : ce script permet de compiler plusieurs documents avec un seul fichier source tex.
@@ -39,6 +40,7 @@ installés eux aussi.
 Deux possibilités :
 
 1. copier le ou les fichiers `.sty` (et les dossiers `img/` utiles) à côté de votre fichier `.tex` ;
+   `td` et `examen` ont besoin en plus de `commun/esme-base.sty` ;
 2. rendre le dépôt visible de votre arbre TEXMFHOME, une fois pour toutes :
 
 ```bash

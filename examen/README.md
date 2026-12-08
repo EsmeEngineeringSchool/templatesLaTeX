@@ -6,7 +6,7 @@ questions numérotés, grilles réponse, édition corrigée, sujets bilingues et
 
 ## Utilisation
 
-Placer `examen.sty` en local ou dans votre installation TEXMFHOME (voir le [README principal](../README.md#installation)).
+Placer `examen.sty` et `commun/esme-base.sty` (noyau commun avec `td`) en local ou dans votre installation TEXMFHOME (voir le [README principal](../README.md#installation)).
 Le logo `img/ESME_LOGO_SEUL_NOIR_2021.png` doit aussi être trouvable : copiez-le à côté du `.tex`
 ou installez le dépôt dans TEXMFHOME.
 

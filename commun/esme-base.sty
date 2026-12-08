@@ -1,0 +1,116 @@
+% esme-base package
+%
+% (c) Filipe Vasconcelos
+%
+%% This program can be redistributed and/or modified under the terms
+%% of the LaTeX Project Public License Distributed from CTAN archives
+%% in directory macros/latex/base/lppl.txt.
+%
+% Noyau commun aux paquets td et examen : métadonnées du document (\promo,
+% \module, \logo, \esme, \location), éditions corrigé / grille réponse,
+% langue, compteurs et \question, tracé de la grille réponse.
+% Ce paquet n'est pas destiné à être chargé directement dans un document.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{esme-base}
+  [2026/12/08 v0.1 noyau commun des paquets td et examen de l'ESME]
+\RequirePackage{tikz}
+\RequirePackage{xargs}
+\RequirePackage{xspace}
+\RequirePackage{ifthen}
+
+% La langue est lue au chargement : babel doit précéder td / examen.
+\@ifpackageloaded{babel}{}{%
+  \PackageWarningNoLine{esme-base}{babel n'est pas chargé avant td ou examen :\MessageBreak
+    les libellés (Exercice, Corrigé, consignes...) seront en anglais.\MessageBreak
+    Chargez babel avant td ou examen}}
+
+\long\def\@true{true}\long\def\@false{false}%
+\newcommand{\@none}{None}
+\newcommand{\@vide}{}
+\newcommand{\fr}[2]{\iflanguage{francais}{#1}{#2}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Métadonnées communes
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\@promo}{None}     %ex. IngéSUP, IngéSPE, Ingé1
+\newcommand{\@module}{None}    %ex. Systèmes Techniques, Mathématiques Fondamentales
+\newcommand{\@logo}{None}
+\newcommand{\@esme}{false}
+\newcommand{\@location}{Bordeaux-Lille-Lyon-Paris}
+\newcommand{\promo}[1]{\renewcommand{\@promo}{#1}}
+\newcommand{\module}[1]{\renewcommand{\@module}{#1}}
+\newcommand{\logo}[1]{\renewcommand{\@logo}{#1}}
+\newcommand{\esme}[1]{\renewcommand{\@esme}{#1}\renewcommand{\@logo}{ESME_LOGO_SEUL_NOIR_2021}}
+\newcommand{\location}[1]{\renewcommand{\@location}{#1}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Éditions : corrigé, grille réponse, langue
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newboolean{editioncorrige}
+\setboolean{editioncorrige}{false}
+\newif\ifnoteditioncorrige
+\noteditioncorrigetrue
+\newcommand{\corrige}[1]{%
+    \setboolean{editioncorrige}{#1}%
+    \ifeditioncorrige
+        \noteditioncorrigefalse
+    \else
+        \noteditioncorrigetrue
+    \fi
+}
+% \grille{true|false} : document grille réponse (défaut false). \@grille garde
+% la valeur donnée, pour les documents qui la testaient.
+\newboolean{editiongrillereponse}
+\newcommand{\@grille}{false}
+\newcommand{\grille}[1]{\setboolean{editiongrillereponse}{#1}\renewcommand{\@grille}{#1}}
+\newboolean{langfrancais}
+\setboolean{langfrancais}{\fr{true}{false}}
+\newboolean{langenglish}
+\setboolean{langenglish}{\fr{false}{true}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Grille réponse
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newlength\sizegrid
+\newlength\halfgrid
+% \esmebase@grille{<contenu centré dans la grille>} : grille de hauteur \sizegrid
+\newcommand{\esmebase@grille}[1]{%
+    \begin{tikzpicture}
+        \draw[ultra thick,inner sep=0] (0,0) rectangle (\linewidth,\sizegrid);
+        \draw[gray!40] (0,0) grid[step=0.5cm] (\linewidth,\sizegrid);
+        #1%
+    \end{tikzpicture}%
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Logo de la page de titre
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand\logoIMG{%
+    \begin{center}
+        \includegraphics[width=0.25\textwidth]{\@logo}
+    \end{center}
+}%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Questions et exercices
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \esmebase@questions[<espacement>] définit les compteurs numexos, numques et
+% \question ; td l'appelle toujours, examen seulement hors mode AMC.
+% L'argument optionnel est inséré après l'incrément et après la question :
+% examen passe \space pour garder exactement la mise en page de ses sujets.
+\newcommand{\esmebase@questions}[1][]{%
+  \newcounter{numexos}%
+  \newcounter{numques}%
+  \setcounter{numques}{0}%
+  \newcommandx{\question}[2][1=]{%
+    \addtocounter{numques}{1}#1%
+    \ifeditioncorrige
+    \hfill\break\noindent{\normalfont##1\bfseries Q\thenumques.\xspace~##2\\[0.5ex]}#1%
+    \else
+    \hfill\break\noindent{\normalfont##1\bfseries Q\thenumques.\xspace\normalfont\normalcolor~##2\\[0.5ex]}#1%
+    \fi
+  }%
+}
+\endinput
+%%
+%% End of file `esme-base.sty'.

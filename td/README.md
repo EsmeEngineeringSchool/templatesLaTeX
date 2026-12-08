@@ -3,7 +3,7 @@
 Paquet pour composer les fiches d'activités pédagogiques de l'ESME (TD, TP, TG) : titre, exercices et
 questions numérotés, grilles réponse, édition corrigée et fiches bilingues.
 
-Placer `td.sty` en local ou dans votre installation TEXMFHOME (voir le [README principal](../README.md#installation)).
+Placer `td.sty` et `commun/esme-base.sty` (noyau commun avec `examen`) en local ou dans votre installation TEXMFHOME (voir le [README principal](../README.md#installation)).
 Le logo `ESME_LOGO_SEUL_NOIR_2021` (pied de page) doit aussi être trouvable : il est dans `examen/img/`
 (PNG) et `td/img/` (EPS).
 
