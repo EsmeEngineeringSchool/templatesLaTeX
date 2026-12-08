@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{beamerthemeesme}[2023/06/30 v1.0 Main Beamer Theme of ESME]
+\ProvidesPackage{beamerthemeesme}[2026/12/08 v1.1 Main Beamer Theme of ESME]
 %Main author: fmv (Filipe Manuel Vasconcelos)
 %
 \mode<presentation>
@@ -9,6 +9,13 @@
 \RequirePackage{ifthen}
 \RequirePackage{iflang}
 \RequirePackage{pifont}
+
+% Options (comme esmeDL)
+%   notitle : ni page de titre ni sommaire automatiques au début du document
+\newif\ifesme@showtitle
+\esme@showtitletrue
+\DeclareOptionBeamer{notitle}{\esme@showtitlefalse}
+\ProcessOptionsBeamer
 
 % Settings
 \useinnertheme{esme}
@@ -31,7 +38,7 @@
   \setbeamercolor{block body}{bg=bleuclairesme,fg=bleuesme}
 }
 \IfLanguageName{french}{%
-\newtheorem{blockProp}[theorem]{\rule[-0.6ex]{0pt}{2.5ex}\includegraphics[height=\fontcharht\font`\B]{propriete}~Propriéte}
+\newtheorem{blockProp}[theorem]{\rule[-0.6ex]{0pt}{2.5ex}\includegraphics[height=\fontcharht\font`\B]{propriete}~Propriété}
 }%
 {
 \newtheorem{blockProp}[theorem]{\rule[-0.6ex]{0pt}{2.5ex}\includegraphics[height=\fontcharht\font`\B]{propriete}~Property}
@@ -84,29 +91,45 @@
 
 
 % Ajoute la page de titre et le sommaire lorsque l'environnement document est appelé/
+% \sommairebegindocument{false} retire le sommaire initial (comme esmeDL)
+\newboolean{hooksommairebegindocument}
+\setboolean{hooksommairebegindocument}{true}
+\newcommand{\sommairebegindocument}[1]{%
+    \setboolean{hooksommairebegindocument}{#1}%
+}
 \IfLanguageName{french}{%
     \AddToHook{begindocument/end}{%
+        \ifesme@showtitle
         \begin{frame}
             \titlepage
         \end{frame}%
+        \ifhooksommairebegindocument
         \begin{frame}
             \frametitle{Sommaire}
             \tableofcontents[hideallsubsections]
         \end{frame}
+        \fi
+        \fi
     }%
 }%
 {%
     \AddToHook{begindocument/end}{%
+        \ifesme@showtitle
         \begin{frame}
             \titlepage
         \end{frame}%
+        \ifhooksommairebegindocument
         \begin{frame}
             \frametitle{Outline}
             \tableofcontents[hideallsubsections]
         \end{frame}
+        \fi
+        \fi
     }%
 }%
 
-\graphicspath{{./img/}}
+% images : dossier img/ du document, sinon dossier img/ commun aux thèmes
+% (trouvé par TEXMFHOME, ou en ../img/ pour les exemples du dépôt)
+\graphicspath{{./img/}{../img/}}
 
 \mode<all>

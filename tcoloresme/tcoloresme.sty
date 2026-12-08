@@ -8,15 +8,37 @@
 % 
 \NeedsTeXFormat{LaTeX2e}[1994/06/01]
 \ProvidesPackage{tcoloresme}
-  [2026/12/03 v0.02 LaTeX package de macros tcolorbox variées (anciennement tcolorfmv)]
+  [2026/12/08 v0.03 LaTeX package de macros tcolorbox variées (anciennement tcolorfmv)]
+% Options
+%   minted   : charge minted (compiler avec -shell-escape)
+%   nominted : ne charge pas minted ; bashbox et consolebox passent par listings
+%   par défaut, minted est chargé seulement s'il peut fonctionner
+\RequirePackage{pdftexcmds}
+\newif\iftcoloresme@minted
+% shell-escape complet, ou mode restreint avec minted 3 (latexminted autorisé :
+% minted 3 est reconnu à son fichier minted2.sty)
+\ifnum\pdf@shellescape=1 \tcoloresme@mintedtrue\fi
+\ifnum\pdf@shellescape=2 \IfFileExists{minted2.sty}{\tcoloresme@mintedtrue}{}\fi
+\DeclareOption{minted}{\tcoloresme@mintedtrue}
+\DeclareOption{nominted}{\tcoloresme@mintedfalse}
+\ProcessOptions\relax
 
+\PassOptionsToPackage{dvipsnames}{xcolor}
 \RequirePackage{tcolorbox}
-\def\hi{Ce paquet regroupe des macros tcolorbox utiles pour les documents ESME.}
-\let\myDate\date
 \tcbuselibrary{skins}
 \tcbuselibrary{breakable}
 \tcbuselibrary{many}
-\tcbuselibrary{listings,minted}
+\tcbuselibrary{listings}
+\iftcoloresme@minted
+  \tcbuselibrary{minted}
+\fi
+% Couleurs utilisées par les boîtes : dvipsnames (Melon, Black) et col1, col2
+% (mêmes valeurs que tikzfmv). \providecolor ne remplace pas une couleur déjà
+% définie, par exemple si xcolor a été chargé avant sans dvipsnames.
+\providecolor{Melon}{cmyk}{0,0.46,0.50,0}
+\providecolor{Black}{cmyk}{0,0,0,1}
+\providecolor{col1}{RGB}{57,106,177}
+\providecolor{col2}{RGB}{218,124,48}
 %fmvstyle from pccstyle Portland Community College
 \tcbset{shield externalize,
         fmvstyle/.style={,
@@ -29,7 +51,6 @@
 \newtcolorbox{tips}[2][]{%
   enhanced,
   width=\textwidth,
-  fonttitle=\bfseries,
   fonttitle=\bfseries\color{black},
   colframe=Melon,
   colback=Melon!10,
@@ -104,7 +125,6 @@
 \newtcolorbox{principe}[2][]{%
   enhanced,
   width=\linewidth,
-  fonttitle=\bfseries,
   fonttitle=\bfseries\color{white},
   colframe=Black,
   colback=Black!10,
@@ -185,17 +205,36 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Pour les td d'Unix
 % ==== Définition générique ==== ChatGPT 24/09/25
+% La taille de police de chaque langage est stockée dans sa propre macro
+% (\tcoloresme@<langage>@fontsize) : régler « bash fontsize » ne change pas « console ».
+\iftcoloresme@minted
 \newcommand{\mynewminted}[3]{%
   \newminted[#1]{#2}{#3}%
   \tcbset{%
-    #2 fontsize/.store in=\currentfontsize,
+    #2 fontsize/.code={\expandafter\def\csname tcoloresme@#2@fontsize\endcsname{##1}},
     #2 fontsize=\small,
     myminted/#1/.style={%
       minted language=#2,
-      minted options={#3, breaklines, escapeinside=!!, fontsize=\currentfontsize}%
+      minted options={#3, breaklines, escapeinside=!!,
+                      fontsize=\csname tcoloresme@#2@fontsize\endcsname}%
     }%
   }%
 }
+\else
+% Sans minted : rendu monochrome avec listings (aucune coloration syntaxique).
+\newcommand{\mynewminted}[3]{%
+  \tcbset{%
+    #2 fontsize/.code={\expandafter\def\csname tcoloresme@#2@fontsize\endcsname{##1}},
+    #2 fontsize=\small,
+    myminted/#1/.style={%
+      listing options={basicstyle=\ttfamily\csname tcoloresme@#2@fontsize\endcsname,
+                       breaklines=true, columns=fullflexible, keepspaces=true}%
+    }%
+  }%
+}
+\AtEndOfPackage{\PackageInfo{tcoloresme}{minted non chargé (pas de -shell-escape) :
+  bashbox et consolebox sont composées avec listings}}
+\fi
 
 % ==== Instanciations ====
 \mynewminted{rbash}{bash}{tabsize=4}

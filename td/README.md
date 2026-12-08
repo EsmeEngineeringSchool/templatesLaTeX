@@ -3,12 +3,14 @@
 Paquet pour composer les fiches d'activités pédagogiques de l'ESME (TD, TP, TG) : titre, exercices et
 questions numérotés, grilles réponse, édition corrigée et fiches bilingues.
 
-Placer `td.sty` en local ou dans votre installation TEXMFHOME (voir le [README principal](../README.md#installation)).
+Placer `td.sty` et `commun/esme-base.sty` (noyau commun avec `examen`) en local ou dans votre installation TEXMFHOME (voir le [README principal](../README.md#installation)).
 Le logo `ESME_LOGO_SEUL_NOIR_2021` (pied de page) doit aussi être trouvable : il est dans `examen/img/`
 (PNG) et `td/img/` (EPS).
 
-**Compilation : `td` charge `minted`, il faut compiler avec `-shell-escape`**
-(`pdflatex -shell-escape fichier.tex`), même si la fiche ne contient pas de code.
+**Compilation :** `td` ne charge `minted` que s'il peut fonctionner (compilation avec `-shell-escape`,
+ou `minted` 3). Une fiche sans code se compile donc avec un simple `pdflatex fichier.tex`. Pour utiliser
+des environnements `minted` dans la fiche, compilez avec `-shell-escape` ; l'option `\usepackage[minted]{td}`
+force le chargement, `\usepackage[nominted]{td}` l'empêche.
 Voir [Compilation avec minted](../README.md#compilation-avec-minted).
 
 ### Utilisation
@@ -33,7 +35,7 @@ dans le fichier `.tex` :
 4. `tdno`   : Numéro du TD dans la progression
 5. `titre`  : Titre du TD
 6. `esme`   : TD au logo de l'esme. `true` ajoute la ligne « ESME Bordeaux-Lille-Lyon-Paris » sous le titre ; dans les deux cas le logo ESME est utilisé en pied de page.
-7. `grille` : Variable spécifiant si le document est un document grille-réponse. **À renseigner explicitement** (`true` ou `false`) : sans cet appel, les réponses n'apparaissent pas dans le corrigé.
+7. `grille` : Variable spécifiant si le document est un document grille-réponse (`true` ou `false`, défaut `false`).
 8. `corrige` : Produire le document corrigé (réponses de `\grillereponse`, mention « Corrigé » dans le titre et le pied de page).
 
 Réglages facultatifs : `\location{...}` (texte après « ESME », défaut `Bordeaux-Lille-Lyon-Paris`) et
@@ -113,7 +115,7 @@ pour la définition des variables précédentes ou les commandes `\exercice{}`, 
 
 ### Dépendances
 
-`td` charge `fancyhdr`, `tikz` (bibliothèques `calc`, `positioning`), `minted`, `tcolorbox`, `xargs`,
+`td` charge `fancyhdr`, `graphicx`, `tikz` (bibliothèques `calc`, `positioning`), `minted` (si possible, voir plus haut), `tcolorbox`, `xargs`,
 `xspace` et `ifthen`. Il définit les mêmes noms courts que `examen` (`\fr`, `\question`, `\exercice`,
 `\corrige`, `\grille`, compteurs `numexos`, `numques`) : ne pas charger les deux paquets ensemble.
 

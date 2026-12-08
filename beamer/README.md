@@ -10,8 +10,9 @@ Ces deux thèmes nécessitent l'option `aspectratio=169` de la classe beamer :
 ```
 
 Deux possibilités :
-1. copier les fichiers `*.sty` et le dossier `img/` 
-   en local avec votre fichier `.tex`
+1. copier les fichiers `*.sty` du thème et le dossier `themes/img/` (commun aux deux thèmes)
+   en local avec votre fichier `.tex` ; `esmeDL` a aussi besoin des fichiers
+   `beamercolorthemeesme.sty` et `beamerfontthemeesme.sty` d'`esme`, dont il part
 
 ou 
 
@@ -48,14 +49,14 @@ fonctionnalités. Aucun des deux thèmes ne demande `-shell-escape`.
 
 * **Page de titre et sommaire** : au `\begin{document}`, le thème insère une frame de titre
   (`\titlepage`) puis une frame « Sommaire ». Ne les ajoutez pas vous-même.
-  Avec `esmeDL` :
+  Avec `esme` comme avec `esmeDL` :
   * `\usetheme[notitle]{esmeDL}` supprime la page de titre et le sommaire automatiques ;
   * `\sommairebegindocument{false}` (dans le préambule) garde la page de titre mais retire le sommaire.
 * **Sommaire à chaque section** : chaque `\section` est précédée d'une frame « Sommaire » qui met la section
   en évidence ; avec `esmeDL`, chaque `\subsection` aussi.
 * **Langue** : les libellés (« Sommaire »/« Outline », « Définition »/« Definition »...) suivent la langue de
   `babel` (`french` ou `francais` donnent le français, sinon l'anglais). Chargez `babel` avant `\usetheme`.
-* Le thème fixe `\graphicspath{{./img/}}` et supprime les symboles de navigation.
+* Le thème fixe `\graphicspath{{./img/}{../img/}}` et supprime les symboles de navigation.
 
 ## Commandes et environnements
 
@@ -101,8 +102,8 @@ ne les définit pas.
 ## Dépendances
 
 `tikz` (bibliothèques `calc`, `positioning`, et `spy` pour `esmeDL`), `ifthen`, `iflang`, `pifont`, et pour
-`esmeDL` : `xpatch`, `tcolorbox` (bibliothèque `skins`) et `calc`. Les images du dossier `img/`
-(fonds, logos, icônes) doivent être trouvables : à côté du `.tex` ou dans l'arbre TEXMFHOME.
+`esmeDL` : `xpatch`, `tcolorbox` (bibliothèque `skins`) et `calc`. Les images du dossier `themes/img/`
+(fonds, logos, icônes, communes aux deux thèmes) doivent être trouvables : à côté du `.tex` ou dans l'arbre TEXMFHOME.
 
 ### Aperçu (thème esmeDL)
 

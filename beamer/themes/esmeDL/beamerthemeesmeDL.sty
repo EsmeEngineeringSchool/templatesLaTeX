@@ -15,12 +15,10 @@
 \RequirePackage{calc}
 \tcbuselibrary{skins}
 
-\makeatletter
 \newif\ifesme@showtitle
 \esme@showtitletrue
 \DeclareOptionBeamer{notitle}{\esme@showtitlefalse}
 \ProcessOptionsBeamer
-\makeatother
 
 
 % Settings
@@ -29,9 +27,8 @@
 \useoutertheme{esmeDL}
 \usecolortheme{esmeDL}
 
-\makeatletter
-\patchcmd{\beamer@sectionintoc}{\vskip1.5em}{\vskip1em}{}{}
-\makeatother
+\patchcmd{\beamer@sectionintoc}{\vskip1.5em}{\vskip1em}{}{%
+  \PackageWarningNoLine{beamerthemeesmeDL}{Échec du patch de \string\beamer@sectionintoc}}
 
 \setbeamersize{text margin left=12mm,text margin right=12mm}
 \setbeamertemplate{navigation symbols}{}
@@ -43,7 +40,6 @@
     \setboolean{hooksommairebegindocument}{#1}
 }
 
-\makeatletter
 
 \setbeamertemplate{theorem begin}
 {%
@@ -56,16 +52,14 @@
 }%
 }
 \setbeamertemplate{theorem end}{\end{\inserttheoremblockenv}}
-\makeatother
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Commande lancerWooclap
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\makeatletter
 \newcommand*{\lancerWooclap}{\begingroup\@makeother\#\@mylancerWooclap}
 \newcommand*{\@mylancerWooclap}[1]{\smallskip\href{#1}{\beamergotobutton{Lancer la question}}\endgroup}
-\xpatchcmd{\@thm}{\thm@headpunct{.}}{\thm@headpunct{}}{}{}
-\makeatother
+\xpatchcmd{\@thm}{\thm@headpunct{.}}{\thm@headpunct{}}{}{%
+  \PackageWarningNoLine{beamerthemeesmeDL}{Échec du patch de \string\@thm}}
 
 \theoremstyle{definition}
 % QUESTION WOOCLAP
@@ -161,6 +155,7 @@
 
 % Define the environment
 \NewDocumentCommand{\blockAav}{O{1} m}{%
+  \begingroup % couleurs et police locales au bloc
     \setbeamercolor{block title}{fg=white,bg=bleuesme}
     \setbeamercolor{block body}{bg=bleuclairesme,fg=bleuesme}
     \vfill
@@ -171,8 +166,10 @@
   }
   \input{#2}
   \end{block}
+  \endgroup
 }
-    \NewDocumentCommand{\blockAas}{O{1} O{\small} m}{%
+\NewDocumentCommand{\blockAas}{O{1} O{\small} m}{%
+  \begingroup % couleurs et police locales au bloc
     \setbeamercolor{block title}{fg=white,bg=bleuesme}
     \setbeamercolor{block body}{bg=bleuclairesme,fg=bleuesme}
     \setbeamerfont{block title}{size=#2,family=\sffamily,series=\bfseries}
@@ -184,6 +181,7 @@
   }
   \input{#3}
   \end{block}
+  \endgroup
 }
 
 % Ceci permet d'afficher une diapositive de table des matières
@@ -218,7 +216,6 @@
 }
 
 % Ajoute la page de titre et le sommaire lorsque l'environnement document est appelé/
-\makeatletter
 \IfLanguageName{french}{%
     \AddToHook{begindocument/end}{%
         \ifesme@showtitle
@@ -249,8 +246,9 @@
         \fi
     }%
 }%
-\makeatother
 
-\graphicspath{{./img/}}
+% images : dossier img/ du document, sinon dossier img/ commun aux thèmes
+% (trouvé par TEXMFHOME, ou en ../img/ pour les exemples du dépôt)
+\graphicspath{{./img/}{../img/}}
 
 \mode<all>

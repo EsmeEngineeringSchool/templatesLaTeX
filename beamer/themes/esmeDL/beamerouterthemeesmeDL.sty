@@ -30,11 +30,11 @@
   \useasboundingbox (0,0) rectangle(\the\paperwidth,0.3);
     % croix plus
     \renewcommand\Xtmp{0.22}
-    \coordinate (A) at (15.7,1.5);
+    \coordinate (A) at (0.98\paperwidth,1.5);
     \draw[bleuesme,fill=bleuesme] (A)         --++ (\Xtmp,0)   --++ (0,-\Xtmp) --++ (\Xtmp,0)  --++ 
                                   (0 ,-\Xtmp) --++ (-\Xtmp,0)  --++ (0,-\Xtmp) --++ (-\Xtmp,0) --++ 
                                   (0,\Xtmp)   --++ (-\Xtmp,0)  --++ (0,\Xtmp)  --++ (\Xtmp,0)  -- cycle;
-    \node at (15.65,0.32) {\usebeamerfont{pagenumber in head/foot}\insertframenumber{}};
+    \node at (0.978\paperwidth,0.32) {\usebeamerfont{pagenumber in head/foot}\insertframenumber{}};
    % matrice de points
    \coordinate (A) at (-0.3,0.135\paperheight);
    \renewcommand\Xtmp{0.4}
