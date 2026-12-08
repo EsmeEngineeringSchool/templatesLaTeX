@@ -47,10 +47,10 @@ Points d'attention :
   sont en français.
 * **Appelez toujours `\esme{...}`** (avec `true` ou `false`) ou `\logo{<image>}`. C'est cet appel qui fixe le
   logo ; sans lui, la compilation échoue sur `File 'None' not found`.
-* **`\dureeEval`** attend un nombre entier d'heures (`2` → « 2 heures ») ou un texte contenant `minute`
-  (`30 minutes`). Une valeur comme `1h30` ou `1.5` provoque l'erreur `Missing number`.
+* **`\dureeEval`** : un nombre d'heures est suivi de « heure(s) » (`2` → « 2 heures », `1.5` → « 1.5 heures ») ;
+  tout autre texte est affiché tel quel (`1h30`, `30 minutes`). Sans `\dureeEval`, la ligne « Durée » est omise.
 * La page de titre est suivie d'une page blanche ; la numérotation reprend à 3 sur la première page
-  d'exercices.
+  d'exercices. `\pageblanche{false}` supprime cette page blanche (numérotation à partir de 2).
 
 ### Option du paquet
 
@@ -88,7 +88,7 @@ dans le fichier `.tex` :
 3. `annee` : Année scolaire (ex. 2022-2023)
 4. `epreuve` : Nom de l'épreuve (ex. Midterm, Final Exam)
 5. `titreEval` : Nom de l'évaluation (ex. Dynamique et Déformation, Série Entière). Facultatif : vide ou absent, seul `epreuve` est affiché.
-6. `dureeEval` : Nombre d'heures de l'évaluation (ex. 2), ou un texte en minutes (ex. `30 minutes`)
+6. `dureeEval` : Nombre d'heures de l'évaluation (ex. 2), ou un texte affiché tel quel (ex. `30 minutes`, `1h30`)
 7. `esme` : Examen au logo de l'esme. `true` ajoute la ligne « ESME Bordeaux-Lille-Lyon-Paris » sous le titre ; `false` ne l'affiche pas. Dans les deux cas le logo ESME est utilisé.
 8. `grille` : variable spécifiant si le document est un document réponse  
 9. `documentautorise` : Les documents sont-ils autorisés ? (`true`, `false`, ou `moodle` : seuls les documents partagés sur Moodle)

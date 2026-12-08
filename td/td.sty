@@ -7,35 +7,49 @@
 %% in directory macros/latex/base/lppl.txt.
 \NeedsTeXFormat{LaTeX2e}[1994/06/01]
 \ProvidesPackage{td}
-  [2025/02/10 v0.01 LaTeX package pour composer un document d'une activité pédagogique de l'ESME]
-  \def\hi{Ce paquet est un template pour les activités pédagogiques.}
-\let\myDate\date
+  [2026/12/08 v0.02 LaTeX package pour composer un document d'une activité pédagogique de l'ESME]
+% Options
+%   minted   : charge minted (compiler avec -shell-escape)
+%   nominted : ne charge pas minted
+%   par défaut, minted est chargé seulement s'il peut fonctionner
+\RequirePackage{pdftexcmds}
+\newif\iftd@minted
+% shell-escape complet, ou mode restreint avec minted 3 (latexminted autorisé :
+% minted 3 est reconnu à son fichier minted2.sty)
+\ifnum\pdf@shellescape=1 \td@mintedtrue\fi
+\ifnum\pdf@shellescape=2 \IfFileExists{minted2.sty}{\td@mintedtrue}{}\fi
+\DeclareOption{minted}{\td@mintedtrue}
+\DeclareOption{nominted}{\td@mintedfalse}
+\ProcessOptions\relax
 % Requirement
 \RequirePackage{fancyhdr}
+\RequirePackage{graphicx}
 \RequirePackage{tikz}
-\RequirePackage{minted}
+\iftd@minted
+  \RequirePackage{minted}
+\fi
 \RequirePackage{tcolorbox}
-%\RequirePackage{listings}
 \usetikzlibrary{calc}
 \usetikzlibrary{positioning}
 \RequirePackage{xargs}
 \RequirePackage{xspace}
 \RequirePackage{ifthen}
-\long\def\@francais{francais}\long\def\@english{english}
+\@ifpackageloaded{babel}{}{%
+  \PackageWarningNoLine{td}{babel n'est pas chargé avant td :\MessageBreak
+    les libellés (Exercice, Corrigé...) seront en anglais.\MessageBreak
+    Chargez babel avant td}}
 \long\def\@true{true}\long\def\@false{false}%
 \newcommand{\fr}[2]{\iflanguage{francais}{#1}{#2}}
 \newcommand{\ttbf}[1]{{\fontseries{b}\texttt{\textbf{#1}}}}
 %commandes internes au paquet td.sty
-\newcommand{\@none}{None}
 \newcommand{\@promo}{None}     %ex. IngéSUP, IngéSPE, Ingé1
 \newcommand{\@module}{None}    %ex. Systèmes Techniques, Mathématiques Fondamentales
-\newcommand{\@titre}{None}     %ex. 2022-2023
-\newcommand{\@activite}{None}     %ex. TD, TP, TG 
-\newcommand{\@tdno}{None}     %ex. 2022-2023
+\newcommand{\@titre}{None}     %ex. Cinématique du solide
+\newcommand{\@activite}{None}  %ex. TD, TP, TG
+\newcommand{\@tdno}{None}      %ex. 3
 \newcommand{\@logo}{None}
 \newcommand{\@esme}{false}
-\newcommand{\@grille}{None}
-\newcommand{\@lang}{None}
+\newcommand{\@grille}{false}   % sans grille par défaut
 \newcommand{\@location}{Bordeaux-Lille-Lyon-Paris}
 %main def
 \newcommand{\promo}[1]{\renewcommand{\@promo}{#1}}
@@ -47,13 +61,12 @@
 \newcommand{\esme}[1]{\renewcommand{\@esme}{#1}\renewcommand{\@logo}{ESME_LOGO_SEUL_NOIR_2021}}
 \newcommand{\grille}[1]{\renewcommand{\@grille}{#1}}
 \newcommand{\location}[1]{\renewcommand{\@location}{#1}}
-\fr{\renewcommand{\@lang}{francais}}{\renewcommand{\@lang}{english}}
 
 \newboolean{editioncorrige}
 \newif\ifnoteditioncorrige
 \noteditioncorrigetrue
-\newcommand{\corrige}[1]{
-    \setboolean{editioncorrige}{#1}
+\newcommand{\corrige}[1]{%
+    \setboolean{editioncorrige}{#1}%
     \ifeditioncorrige
         \noteditioncorrigefalse
     \else
@@ -73,20 +86,14 @@
 \newlength\halfgrid
 
 \newcommandx{\grillereponse}[5][1=1cm,2=,3=,4=]{%
-\def\answer{#5}
-\def\enoncesansgrille{#4}   % seulement dans l'énoncé sans grille
-\def\enoncegrille{#3}       % seulement dans l'énoncé avec grille
-\def\corrigegrille{#2}      % au corrigé avec grille
-\setlength{\sizegrid}{#1}
-\setlength{\halfgrid}{0.5\sizegrid}
+\def\answer{#5}%
+\def\enoncesansgrille{#4}%   seulement dans l'énoncé sans grille
+\def\enoncegrille{#3}%       seulement dans l'énoncé avec grille
+\def\corrigegrille{#2}%      au corrigé avec grille
+\setlength{\sizegrid}{#1}%
+\setlength{\halfgrid}{0.5\sizegrid}%
     % Si on compile le corrigé
-    %\ifx\@corrige\@true
     \ifeditioncorrige
-        % vérifier que l'argument de réponse n'est pas vide.
-        %\ifx\answer\@empty
-        %    \def\answer{\fr{Aucune réponse n'a été fournie pour cette question.}
-        %                   {No answer was provided for this question.}}
-        %\fi
         % si on utilise une grille, on écrit la réponse sur la grille
         \ifx\@grille\@true
             \ifdim\sizegrid>0pt
@@ -94,19 +101,16 @@
                     \draw[ultra thick,inner sep=0] (0,0) rectangle (\linewidth,\sizegrid);
                     \draw[gray!40] (0,0) grid[step=0.5cm] (\linewidth,\sizegrid);
                     \node[anchor = center,inner sep=0] at (0.5\linewidth,\halfgrid) {\Large \answer};
-                \end{tikzpicture}
+                \end{tikzpicture}%
             \else
                 \answer
             \fi
-            \corrigegrille 
-        \fi
+            \corrigegrille
+        \else
         % si on n'utilise pas de grille on donne juste la réponse
-        \ifx\@grille\@false
-            \protect\answer
+            \answer
         \fi
-    %\fi
     % Si on ne compile pas le corrigé
-    %\ifx\@corrige\@false
     \else
         % on trace la grille réponse
         \ifx\@grille\@true
@@ -114,60 +118,56 @@
                 \begin{tikzpicture}
                     \draw[ultra thick,inner sep=0] (0,0) rectangle (\linewidth,\sizegrid);
                     \draw[gray!40](0,0)grid[step=0.5cm](\linewidth,\sizegrid);
-                \end{tikzpicture}
+                \end{tikzpicture}%
             \fi
-            \enoncegrille 
+            \enoncegrille
         \fi
         \enoncesansgrille
     \fi
     \medskip
 }%
 
-\fancypagestyle{esmestyle}{
-\fancyhf{}
-\renewcommand{\headrulewidth}{0pt}
-\fancyfoot[RO,LE]{\textbf{\thepage}}
-\fancyfoot[RE,LO]{\includegraphics[height=1.25cm]{\@logo}}
+\fancypagestyle{esmestyle}{%
+\fancyhf{}%
+\renewcommand{\headrulewidth}{0pt}%
+\fancyfoot[RO,LE]{\textbf{\thepage}}%
+\fancyfoot[RE,LO]{\includegraphics[height=1.25cm]{\@logo}}%
 \ifeditioncorrige
-\fancyfoot[C]{\textbf{\fr{Corrigé}{Answers}}~-~\@promo~-~\@activite~\@tdno~-~\@titre~-~\@module}
+\fancyfoot[C]{\textbf{\fr{Corrigé}{Answers}}~-~\@promo~-~\@activite~\@tdno~-~\@titre~-~\@module}%
 \else
-\fancyfoot[C]{\@promo~-~\@activite~\@tdno~-~\@titre~-~\@module}
+\fancyfoot[C]{\@promo~-~\@activite~\@tdno~-~\@titre~-~\@module}%
 \fi
 }
 
 %Page title
 \newcommand\logoIMG{%
-    \begin{figure}[!h]
-        \centering
+    \begin{center}
         \includegraphics[width=0.25\textwidth]{\@logo}
-    \end{figure}
+    \end{center}
 }%
-%Exercices/Questions 
+%Exercices/Questions
 \newcounter{numexos}
 \newcounter{numques}
 \setcounter{numques}{0}
 \newcommandx{\question}[2][1=]{%
-\addtocounter{numques}{1}
+\addtocounter{numques}{1}%
 \ifeditioncorrige
-\hfill\break\noindent{\normalfont#1\bfseries Q\thenumques.\xspace~#2\\[0.5ex]}
+\hfill\break\noindent{\normalfont#1\bfseries Q\thenumques.\xspace~#2\\[0.5ex]}%
 \else
-\hfill\break\noindent{\normalfont#1\bfseries Q\thenumques.\xspace\normalfont\normalcolor~#2\\[0.5ex]}
+\hfill\break\noindent{\normalfont#1\bfseries Q\thenumques.\xspace\normalfont\normalcolor~#2\\[0.5ex]}%
 \fi
 }%
-\long\def\@td{TD}
-\long\def\@tp{TP}%
-\long\def\@tg{TG}%
 \iflanguage{francais}{%
-\newcommand\exercicetitle{Exercice}
+\newcommand\exercicetitle{Exercice}%
 }{%
-\newcommand\exercicetitle{Exercise}
+\newcommand\exercicetitle{Exercise}%
 }%
 \newcommandx{\exercice}[2][2=\Large,usedefault]{%
-    \setcounter{numques}{0}
-    \addtocounter{numexos}{1}
+    \setcounter{numques}{0}%
+    \addtocounter{numexos}{1}%
     \ifthenelse{\equal{#1}{}}%
-    {\bigskip\noindent{\newline\normalfont#2\bfseries\exercicetitle\,\thenumexos\,}\\[0.5ex]}
-    {\bigskip\noindent{\newline\normalfont#2\bfseries\exercicetitle\,\thenumexos\,:\,\,\,#1}\\[0.5ex]}
+    {\bigskip\noindent{\newline\normalfont#2\bfseries\exercicetitle\,\thenumexos\,}\\[0.5ex]}%
+    {\bigskip\noindent{\newline\normalfont#2\bfseries\exercicetitle\,\thenumexos\,:\,\,\,#1}\\[0.5ex]}%
 }%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -191,7 +191,7 @@
     {\large
       \lineskip .5em%
       \begin{tabular}[t]{c}%
-        ESME \@location 
+        ESME \@location
       \end{tabular}\par
     }%
     \vskip 1.5em%
@@ -199,8 +199,8 @@
   \end{center}%
   \par
   \vskip 0.5em
-  \thispagestyle{empty}
-  \thispagestyle{fancy}\pagenumbering{arabic}\setcounter{page}{1}
+  \thispagestyle{empty}%
+  \thispagestyle{fancy}\pagenumbering{arabic}\setcounter{page}{1}%
 }%
 \endinput
 %td package

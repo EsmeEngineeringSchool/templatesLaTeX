@@ -12,22 +12,13 @@ il charge `tcoloresme` et affiche un avertissement. Remplacez `\usepackage{tcolo
 
 ## Prérequis
 
-* **`-shell-escape`** : le paquet charge la bibliothèque `minted` de `tcolorbox`, il faut donc compiler avec
-  `pdflatex -shell-escape` (voir [Compilation avec minted](../README.md#compilation-avec-minted)) et disposer
-  de Pygments.
-* **Couleurs** : certaines boîtes utilisent des couleurs que le paquet ne définit pas.
-  * `tips` (`Melon`) et `principe` (`Black`) demandent `xcolor` avec l'option `dvipsnames` ;
-  * `bbox`, `ttheorem` (`col1`) et `rrappel` (`col2`) demandent les couleurs `col1` et `col2`, définies par
-    `tikzfmv` ([FilipeVasconcelos/texmf](https://github.com/FilipeVasconcelos/texmf)) ou par vous-même.
-
-  Sans elles, la compilation s'arrête sur `Undefined color`. Préambule qui fonctionne seul :
-
-  ```latex
-  \usepackage[dvipsnames]{xcolor}   % avant tcoloresme
-  \usepackage{tcoloresme}
-  \colorlet{col1}{NavyBlue}          % inutile si tikzfmv est chargé
-  \colorlet{col2}{BrickRed}
-  ```
+* **`minted`** : la bibliothèque `minted` de `tcolorbox` n'est chargée que si elle peut fonctionner
+  (compilation avec `pdflatex -shell-escape` et Pygments, ou `minted` 3 ; voir
+  [Compilation avec minted](../README.md#compilation-avec-minted)). Sinon `bashbox` et `consolebox` sont
+  composées avec `listings`, sans coloration, et `rbash`/`rconsole` n'existent pas. Options :
+  `\usepackage[minted]{tcoloresme}` force `minted`, `\usepackage[nominted]{tcoloresme}` l'écarte.
+* **Couleurs** : `Melon` et `Black` (`dvipsnames`), `col1` et `col2` (valeurs de `tikzfmv`) sont fournies
+  par le paquet si elles ne sont pas déjà définies ; aucune couleur n'est à ajouter dans le préambule.
 
 ## Boîtes disponibles
 

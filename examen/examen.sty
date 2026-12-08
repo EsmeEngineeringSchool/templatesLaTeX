@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{examen}[2026/10/28 examen]
+\ProvidesPackage{examen}[2026/12/08 examen]
 \newif\ifexamen@amc
 \DeclareOption{amc}{\examen@amctrue}
 \ProcessOptions\relax
@@ -27,6 +27,10 @@
 \RequirePackage{xstring}
 \RequirePackage{ifthen}
 
+\@ifpackageloaded{babel}{}{%
+  \PackageWarningNoLine{examen}{babel n'est pas chargé avant examen :\MessageBreak
+    les consignes et libellés seront en anglais.\MessageBreak
+    Chargez babel avant examen}}
 \newcommand{\fr}[2]{\iflanguage{francais}{#1}{#2}}
 %commandes internes au paquet examen.sty
 \newcommand{\@promo}{None}     %ex. IngéSUP, IngéSPE, Ingé1
@@ -45,6 +49,7 @@
 \newcommand{\@qcmgradescope}{false}
 \newcommand{\@moodle}{false}
 \newcommand{\@soin}{false}
+\newcommand{\@pageblanche}{true}
 \newcommand{\@malus}{false}
 \newcommand{\@moodledegrade}{false}
 \newcommand{\@luck}{true}
@@ -83,6 +88,8 @@
   \providecommand{\bareme}{\baremeEval}
 \fi
 \newcommand{\soin}[1]{\renewcommand{\@soin}{#1}}
+% \pageblanche{false} : pas de page blanche après la page de titre
+\newcommand{\pageblanche}[1]{\renewcommand{\@pageblanche}{#1}}
 % edition corrige
 \newboolean{editioncorrige} 
 \setboolean{editioncorrige}{false}
@@ -170,6 +177,9 @@
 \fi
 }
 
+% fin d'une consigne : un paragraphe puis une ligne vide (évite les \\ suivis
+% d'une ligne vide, source de « Underfull \hbox »)
+\newcommand{\examen@sautconsigne}{\par\vspace{\baselineskip}}
 \newcommand{\Apply@consignes}{%
   \begingroup
   \long\def\@true{true}\long\def\@false{false}\long\def\@docmoodle{moodle}%
@@ -182,13 +192,11 @@
     \iflanguage{francais}{%
         \textbf{Les réponses seront exclusivement reportées sur le
         document réponse. Aucun autre document ne sera corrigé. 
-        Soyez aussi concis que possible et utilisez l'espace à bon escient}\\
-
+        Soyez aussi concis que possible et utilisez l'espace à bon escient}\examen@sautconsigne
     }{%
         \textbf{Responses will be reported exclusively on the
         response document. No other document will be marked.
-        Be as concise as possible and use the available spacing wisely.}\\
-
+        Be as concise as possible and use the available spacing wisely.}\examen@sautconsigne
     }
   \fi
   % ---------------------------------------------------------------------
@@ -196,11 +204,9 @@
   % ---------------------------------------------------------------------
   \ifx\@documentautorise\@true 
     \iflanguage{francais}{%
-        \textbf{Documents autorisés.}\\
-
+        \textbf{Documents autorisés.}\examen@sautconsigne
     }{%
-        \textbf{Use of documents is authorized}.\\
-
+        \textbf{Use of documents is authorized}.\examen@sautconsigne
     }%
   \fi
   % ---------------------------------------------------------------------
@@ -208,11 +214,9 @@
   % ---------------------------------------------------------------------
   \ifx\@documentautorise\@false
     \iflanguage{francais}{%
-        \textbf{Documents non autorisés.}\\
-
+        \textbf{Documents non autorisés.}\examen@sautconsigne
     }{%
-        \textbf{Use of documents is not authorized.}\\
-
+        \textbf{Use of documents is not authorized.}\examen@sautconsigne
     }%
   \fi
   % ---------------------------------------------------------------------
@@ -220,11 +224,9 @@
   % ---------------------------------------------------------------------
   \ifx\@documentautorise\@docmoodle
     \iflanguage{francais}{%
-        \textbf{Seuls les documents partagés sur Moodle sont autorisés.}\\
-
+        \textbf{Seuls les documents partagés sur Moodle sont autorisés.}\examen@sautconsigne
     }{%
-        \textbf{Only the documents shared on Moodle are authorized.}\\
-
+        \textbf{Only the documents shared on Moodle are authorized.}\examen@sautconsigne
     }%
   \fi
   % ---------------------------------------------------------------------
@@ -232,26 +234,22 @@
   % ---------------------------------------------------------------------
   \ifx\@moyencalcul\@true
     \iflanguage{francais}{%
-    \textbf{Moyens de calculs autorisés }: calculatrice de
+    \textbf{Moyens de calcul autorisés :} calculatrice de
             poche, calculatrice non programmable, alphanumérique ou à
             écran graphique, à fonctionnement autonome, non imprimante, autorisée
-            conformément à la circulaire \no 99-186 du 16 novembre 1999.\\
-
+            conformément à la circulaire \no 99-186 du 16 novembre 1999.\examen@sautconsigne
     }{%
-    \textbf{Means of calculation authorized:} the used of pocket calculators
-            are strictly permitted, including non programmable calculators,
-            alphanumeric, graphic display, stand-alone or non-printer are permitted
-            in accordance with circular n°99-186 of November 16, 1999.\\
-
+    \textbf{Calculators authorized:} stand-alone pocket calculators,
+            non-programmable, alphanumeric or with a graphic display, without
+            printing function, are permitted in accordance with circular
+            no.~99-186 of November 16, 1999.\examen@sautconsigne
     }%
   \fi
   \ifx\@moyencalcul\@false
     \iflanguage{francais}{%
-    \textbf{Moyens de calculs non autorisés.}\\
-
+    \textbf{Moyens de calcul non autorisés.}\examen@sautconsigne
     }{%
-    \textbf{Means of calculation not authorized.}\\
-
+    \textbf{Means of calculation not authorized.}\examen@sautconsigne
     }%
   \fi
   % ---------------------------------------------------------------------
@@ -263,15 +261,12 @@
   \ifx\@annexe\@false\else
     \ifx\@annexe\@true
       \iflanguage{francais}{%
-          \textbf{Un formulaire est fourni en annexe, en dernière page du sujet.}\\
-
+          \textbf{Un formulaire est fourni en annexe, en dernière page du sujet.}\examen@sautconsigne
       }{%
-          \textbf{A formula sheet is provided in the appendix, on the last page.}\\
-
+          \textbf{A formula sheet is provided in the appendix, on the last page.}\examen@sautconsigne
       }%
     \else
-      \textbf{\@annexe}\\
-
+      \textbf{\@annexe}\examen@sautconsigne
     \fi
   \fi
   % ---------------------------------------------------------------------
@@ -280,14 +275,12 @@
   \ifx\@dispositions\@true
     \iflanguage{francais}{%
         \textbf{Le ou la candidate qui décèle ce qu'il ou elle pense être une erreur d'énoncé
-        doit indiquer toutes les dispositions et initiatives qu'il ou elle est amené
-        à prendre pour poursuivre son travail.}\\
-
+        doit indiquer toutes les dispositions et initiatives qu'il ou elle est amené(e)
+        à prendre pour poursuivre son travail.}\examen@sautconsigne
     }{%
         \textbf{Any candidate who detects what he/she thinks was a statement error
         must indicate the means and initiatives he/she takes to continue
-        his/her work.}\\
-
+        his/her work.}\examen@sautconsigne
     }
   \fi
   % ---------------------------------------------------------------------
@@ -296,15 +289,15 @@
   \ifx\@qcm\@true
     \ifexamen@amc
       \iflanguage{francais}{%
-          \textbf{Cochez ou noircissez entièrement, au stylo noir ou bleu foncé, les cases correspondant aux bonnes réponses.}\\
+          \textbf{Cochez ou noircissez entièrement, au stylo noir ou bleu foncé, les cases correspondant aux bonnes réponses.}\par
       }{%
-          \textbf{Fill in completely, with a dark pen, the boxes corresponding to the correct answers.}\\
+          \textbf{Fill in completely, with a dark pen, the boxes corresponding to the correct answers.}\par
       }
     \else
       \iflanguage{francais}{%
-          \textbf{Lorsque la question est à choix multiples, entourer la ou les bonnes réponses directement sur le document.}\\
+          \textbf{Lorsque la question est à choix multiples, entourer la ou les bonnes réponses directement sur le document.}\par
       }{%
-          \textbf{For multiple-choice questions, please circle the correct answer(s) directly on the document.}\\
+          \textbf{For multiple-choice questions, please circle the correct answer(s) directly on the document.}\par
       }
     \fi
   \fi
@@ -315,13 +308,11 @@
      \iflanguage{francais}{%
         \textbf{Les réponses seront exclusivement reportées sur le
                 document réponse. Aucun autre document ne sera corrigé. 
-                Indiqué la version de l'énoncé sur celui-ci.}\\
-
+                Indiquez la version de l'énoncé sur celui-ci.}\examen@sautconsigne
      }{%
         \textbf{Answers must be submitted exclusively on the answer 
                 sheet. No other documents will be marked.
-                Indicate the version of the problem statement on this sheet.}\\
-
+                Indicate the version of the problem statement on this sheet.}\examen@sautconsigne
      }
   \fi
   % ---------------------------------------------------------------------
@@ -331,10 +322,10 @@
      \iflanguage{francais}{%
         \textbf{Les réponses doivent être exclusivement saisies sur
                 Moodle. Aucun autre support de réponse ne sera pris
-                en compte.}\\
+                en compte.}\par
      }{%
         \textbf{Answers must be submitted exclusively on Moodle.
-                No other answer format or document will be accepted.}\\
+                No other answer format or document will be accepted.}\par
      }
   \fi
   % ---------------------------------------------------------------------
@@ -343,13 +334,11 @@
   \ifx\@soin\@true
      \iflanguage{francais}{%
         \textbf{Attention au soin apporté à votre copie ! Des points négatifs si les réponses sont illisibles et/ou si les figures
-                manquent de clarté. Pensez à utiliser le papier brouillon pour mettre vos idées au clair avant de répondre sur la copie.}\\
-
+                manquent de clarté. Pensez à utiliser le papier brouillon pour mettre vos idées au clair avant de répondre sur la copie.}\examen@sautconsigne
      }{%
         \textbf{Pay close attention to the neatness of your work! 
                 Points will be deducted if answers are illegible and/or figures lack clarity. 
-                Remember to use scrap paper to organize your thoughts before writing on your final copy.}\\
-
+                Remember to use scrap paper to organize your thoughts before writing on your final copy.}\examen@sautconsigne
      }
   \fi
   % ---------------------------------------------------------------------
@@ -358,12 +347,10 @@
   \ifx\@malus\@true
      \iflanguage{francais}{%
         \textbf{Ne répondez pas au hasard car une réponse fausse est sanctionnée d'un malus pour compenser le biais lié au hasard.
-                Le malus est de $\frac{-1}{3}$, ce qui fait que trois réponses fausses annulent une réponse juste.}\\
-
+                Le malus est de $\frac{-1}{3}$, ce qui fait que trois réponses fausses annulent une réponse juste.}\examen@sautconsigne
      }{%
         \textbf{Don't guess your answers, as an incorrect answer will incur a penalty to offset the bias introduced by random chance. 
-                The penalty is $\frac{-1}{3}$, meaning three incorrect answers cancel out one correct answer.}\\
-
+                The penalty is $\frac{-1}{3}$, meaning three incorrect answers cancel out one correct answer.}\examen@sautconsigne
      }
   \fi
   % ---------------------------------------------------------------------
@@ -374,13 +361,12 @@
          \textbf{Cet examen est la version papier d'une évaluation Coderunner initialement conçue pour Moodle. 
                  Si certains types de questions restent inchangées, les exercices de programmation 
                  conservent leur contenu mais perdent les fonctionnalités interactives et les vérifications 
-                 automatiques propres à Coderunner; l’expérience utilisateur s’en trouve nécessairement dégradée.}\\
-
+                 automatiques propres à Coderunner; l’expérience utilisateur s’en trouve nécessairement dégradée.}\examen@sautconsigne
      }{%
         \textbf{This exam is the paper version of a Coderunner assessment originally designed for Moodle. 
                 While the multiple-choice questions remain unchanged, the programming exercises retain their content 
                 but lack the interactive features and automatic checks provided by Coderunner, 
-                resulting in a necessarily degraded user experience."}\\
+                resulting in a necessarily degraded user experience.}\par
      }
   \fi
   % ---------------------------------------------------------------------
@@ -388,11 +374,9 @@
   % ---------------------------------------------------------------------
   \ifx\@luck\@true
      \iflanguage{francais}{%
-        \textbf{Bon courage !}\\
-
+        \textbf{Bon courage !}\examen@sautconsigne
      }{%
-        \textbf{Good luck !}\\
-
+        \textbf{Good luck!}\examen@sautconsigne
      }
   \fi
   \end{minipage}% 
@@ -413,10 +397,9 @@
 }
 %Page title
 \newcommand\logoIMG{%
-    \begin{figure}[!h]
-        \centering
+    \begin{center}
         \includegraphics[width=0.25\textwidth]{\@logo}
-    \end{figure}
+    \end{center}
 }%
 %Définitions des exercices et de la durée en fonction de la langue 
 \iflanguage{francais}{%
@@ -427,7 +410,7 @@
       \IfSubStr{#1}{minute}{%
         #1% Affiche directement "10 minutes" sans test numérique
       }{%
-        #1~heure\ifnum#1>1 s\fi\relax% Comportement initial pour les heures (ex: 2 -> 2 heures)
+        \IfDecimal{#1}{#1~heure\ifdim#1pt>1pt s\fi}{#1}% 2 -> 2 heures ; 1h30 -> 1h30
       }%
     }
 }{%
@@ -438,7 +421,7 @@
       \IfSubStr{#1}{minute}{%
         #1% Affiche directement le texte en anglais (ex: 10 minutes)
       }{%
-        #1~hour\ifnum#1>1 s\fi\relax% Comportement initial (ex: 2 -> 2 hours)
+        \IfDecimal{#1}{#1~hour\ifdim#1pt>1pt s\fi}{#1}% 2 -> 2 hours ; 1h30 -> 1h30
       }%
     }
 }
@@ -470,7 +453,7 @@
       {\large
        \@annee~-~\@promo~-~\@module\\
        \emph{\@epreuve\ifx\@titreEval\@none\else~-~\@titreEval\fi}\\
-       \dureetitle~:~\heuretitle{\@dureeEval}\par
+       \ifx\@dureeEval\@none\else\dureetitle~:~\heuretitle{\@dureeEval}\fi\par
       }
     \end{minipage}\par\medskip
     % Bloc d'identification de l'élève (indispensable pour AMC)
@@ -510,7 +493,6 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\makeatletter
 \long\def\@true{true}\long\def\@false{false}%
 \def\@maketitle{%
   \newpage
@@ -534,7 +516,7 @@
             \emph{\@epreuve~-~\@titreEval}\\
         \fi
     \fi
-      \dureetitle : \heuretitle{\@dureeEval}\par}%
+      \ifx\@dureeEval\@none\else\dureetitle : \heuretitle{\@dureeEval}\fi\par}%
     \ifx\@esme\@true
         \vskip 1.5em%
         {\large
@@ -553,7 +535,7 @@
     \ifeditiongrillereponse
       \fr{{\Large\noindent\textbf{\textsc{Prénom / Nom}}}\\[0.8cm]}
          {{\Large\noindent\textbf{\textsc{First Name/ Last Name}}}\\[0.8cm]}
-         {\centering\rule{0.8\textwidth}{1pt}}
+         {\centering\rule{0.8\textwidth}{1pt}\par}
 
     %espace nécessaire pour le passage à la ligne des consignes
       \vspace{1cm}
@@ -565,12 +547,14 @@
   \fi  
   \thispagestyle{empty}
   \newpage
-  %adding a blank page after title page
-  \thispagestyle{empty}
-  \pagenumbering{gobble}
-  $\,$\clearpage
-  %\pagenumbering{arabic}\setcounter{page}{3}
-  \pagenumbering{arabic}\setcounter{page}{3}\thispagestyle{esmestyle}
+  \ifx\@pageblanche\@false
+    \pagenumbering{arabic}\setcounter{page}{2}\thispagestyle{esmestyle}
+  \else
+    %adding a blank page after title page
+    \thispagestyle{empty}
+    \pagenumbering{gobble}
+    $\,$\clearpage
+    \pagenumbering{arabic}\setcounter{page}{3}\thispagestyle{esmestyle}
+  \fi
 }
-\makeatother
 \fi
