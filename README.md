@@ -72,3 +72,15 @@ Avec l'option `minted` mais sans `-shell-escape`, la compilation s'arrête sur
 Depuis `minted` 3 (fin 2024), TeX Live autorise l'exécutable `latexminted` en mode restreint et l'option
 n'est plus nécessaire sur une installation à jour. Pour le vérifier : `kpsewhich -var-value shell_escape_commands`
 doit contenir `latexminted`. Avec `minted` 2 (TeX Live 2023 et avant), `-shell-escape` reste obligatoire.
+
+## Tests de compilation
+
+Deux scripts vérifient le dépôt ; ils tournent aussi à chaque push et pull request
+(GitHub Actions, workflow `Compilation`, TeX Live de Ubuntu 24.04) :
+
+* `tests/paquets_seuls.sh` : chaque paquet se charge seul dans un document minimal, avec et sans
+  `-shell-escape`, et les thèmes beamer en 16:9 et 4:3 ;
+* `./compile_exemples.sh` : tous les exemples du dépôt compilent (il réécrit les PDF des exemples).
+
+En local, il faut que `TEXMFHOME` contienne ce dépôt et les paquets de
+[FilipeVasconcelos/texmf](https://github.com/FilipeVasconcelos/texmf) (voir plus haut).

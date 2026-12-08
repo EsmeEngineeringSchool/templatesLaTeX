@@ -1,0 +1,42 @@
+name: Compilation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  compilation:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      # paquets fmv utilisés par certains exemples (fig-planes, kinematik, AMC...)
+      - uses: actions/checkout@v4
+        with:
+          repository: FilipeVasconcelos/texmf
+          path: texmf-fmv
+
+      - name: Installer TeX Live
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-pictures texlive-science texlive-lang-french \
+            texlive-fonts-recommended texlive-fonts-extra texlive-pstricks \
+            lmodern python3-pygments
+
+      # TEXMFHOME hors de l'espace de travail, avec une copie de ce dépôt dans
+      # tex/latex/esme (comme le submodule de texmf)
+      - name: Préparer TEXMFHOME
+        run: |
+          mv texmf-fmv "$RUNNER_TEMP/texmf"
+          rm -rf "$RUNNER_TEMP/texmf/tex/latex/esme"
+          cp -r "$GITHUB_WORKSPACE" "$RUNNER_TEMP/texmf/tex/latex/esme"
+          echo "TEXMFHOME=$RUNNER_TEMP/texmf" >> "$GITHUB_ENV"
+
+      - name: Chaque paquet se charge seul
+        run: tests/paquets_seuls.sh
+
+      - name: Exemples
+        run: ./compile_exemples.sh
